@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarePoint Clinic | Online Appointments</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--teal:#087f8c;--teal2:#0ca6a6;--navy:#153b46;--ink:#20363d;--muted:#70838a;--bg:#f4f8f8;--line:#e3ecee;--white:#fff;--green:#16865f;--red:#cf4d55;--amber:#a97916;--shadow:0 12px 35px #153b460d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}a{text-decoration:none;color:inherit}.hidden{display:none!important}.wrap{max-width:1160px;margin:auto;padding:0 24px}
+.topline{background:var(--navy);color:#e7f4f4;font-size:12px;padding:9px 0}.topline .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font:800 22px Manrope;color:var(--navy)}.brandmark{height:38px;width:38px;background:linear-gradient(135deg,var(--teal),#36c3b5);border-radius:12px;display:grid;place-items:center;color:white;font-size:22px}.navlinks{display:flex;gap:25px;align-items:center;font-size:13px;color:#53686e}.navlinks a:hover{color:var(--teal)}.navactions{display:flex;gap:10px;align-items:center}.btn{padding:11px 16px;border-radius:9px;background:var(--teal);color:white;font-weight:700;font-size:12px;transition:.2s}.btn:hover{filter:brightness(.94);transform:translateY(-1px)}.btn.light{background:#e8f5f5;color:var(--teal)}.btn.outline{background:white;border:1px solid var(--line);color:var(--ink)}.btn.red{background:#fff0f0;color:var(--red)}.btn.green{background:#e5f6ef;color:var(--green)}.btn.small{padding:8px 11px;font-size:11px}.hamb{display:none;background:#edf5f5;padding:10px;border-radius:8px}
+.hero{padding:72px 0 60px;background:radial-gradient(circle at 85% 15%,#d9f2ef 0,transparent 34%),linear-gradient(120deg,#f8fcfc,#edf8f7)}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e3f4f1;color:var(--teal);padding:8px 12px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:.4px}.dot{height:8px;width:8px;border-radius:50%;background:#20a977;box-shadow:0 0 0 4px #20a97722}.hero h1{font:800 clamp(38px,5vw,62px)/1.12 Manrope;color:var(--navy);margin:20px 0}.hero h1 span{color:var(--teal)}.hero p{font-size:15px;line-height:1.8;color:var(--muted);max-width:550px}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin:27px 0}.trust{display:flex;gap:20px;flex-wrap:wrap;color:#60767c;font-size:11px}.hero-art{min-height:360px;border-radius:28px;background:linear-gradient(145deg,#ccece8,#edf8f7);position:relative;display:grid;place-items:center;overflow:hidden}.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:#fff7;width:270px;height:270px}.hero-art:after{width:190px;height:190px;background:#fff9}.doctor-emoji{font-size:145px;z-index:1;filter:drop-shadow(0 16px 12px #16464b20)}.floating{position:absolute;z-index:2;background:white;padding:14px 16px;border-radius:13px;box-shadow:var(--shadow);font-size:12px}.floating strong{display:block;font-size:14px;margin-bottom:4px}.f1{left:18px;top:35px}.f2{right:18px;bottom:35px}
+section.content{padding:65px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 35px}.section-head .eyebrow{margin-bottom:12px}.section-head h2{font:800 32px Manrope;color:var(--navy);margin:8px}.section-head p{color:var(--muted);font-size:13px;line-height:1.7}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature,.service{background:white;padding:24px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.feature .ico,.service .ico{height:46px;width:46px;display:grid;place-items:center;background:#e7f5f3;border-radius:13px;font-size:22px}.feature h3,.service h3{font-size:15px;margin:17px 0 8px}.feature p,.service p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.about{background:#eaf5f4}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.about h2{font:800 32px Manrope;color:var(--navy)}.about p{font-size:13px;line-height:1.9;color:var(--muted)}.about-card{background:white;border-radius:18px;padding:28px;box-shadow:var(--shadow)}.about-card li{padding:10px 0;font-size:13px;color:#53686e;list-style:none}.about-card ul{padding:0;margin:8px 0}
+.booking-area{background:#f4f9f9}.booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:start}.booking-info{background:var(--navy);color:white;border-radius:18px;padding:30px}.booking-info h2{font:800 28px Manrope;margin:0 0 14px}.booking-info p{color:#c0d4d7;font-size:13px;line-height:1.8}.info-row{display:flex;gap:12px;margin-top:22px;font-size:12px;align-items:center}.booking-form{background:white;border:1px solid var(--line);padding:27px;border-radius:18px;box-shadow:var(--shadow)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}.field label{font-size:11px;font-weight:800;color:#53686e}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #dce7e9;border-radius:8px;background:#fff;outline:none;font-size:12px;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal)}.field textarea{min-height:82px;resize:vertical}.full{grid-column:1/-1}.hint{font-size:10px;color:var(--muted);line-height:1.6}.status-box{padding:12px;border-radius:9px;background:#e8f7f0;color:var(--green);font-size:12px;margin-top:12px;display:none}
+footer{background:#102f38;color:#d7e5e6;padding:35px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}.footer-inner p{color:#9fb6ba}
+.admin-shell{min-height:100vh;background:#f3f7f8}.admin-top{background:#fff;border-bottom:1px solid var(--line);padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:10}.admin-brand{font:800 19px Manrope;color:var(--navy)}.admin-layout{display:grid;grid-template-columns:225px 1fr;min-height:calc(100vh - 65px)}.admin-side{background:#143a44;padding:22px 13px;color:#d7e5e6}.side-label{font-size:9px;letter-spacing:1.5px;color:#91adb2;padding:12px}.side-btn{width:100%;padding:12px;border-radius:8px;text-align:left;color:#bdd0d3;background:transparent;margin:3px 0;font-size:12px}.side-btn.active,.side-btn:hover{background:#24535d;color:white}.admin-main{padding:26px;min-width:0;max-width:1500px;width:100%;margin:auto}.admin-heading{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:22px;flex-wrap:wrap}.admin-heading h1{font:800 24px Manrope;color:var(--navy);margin:0}.admin-heading p{font-size:11px;color:var(--muted);margin:5px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow)}.stat .sicon{font-size:20px}.stat h2{font:800 25px Manrope;margin:12px 0 3px;color:var(--navy)}.stat p{font-size:11px;color:var(--muted);margin:0}.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:20px;margin-bottom:18px;box-shadow:var(--shadow)}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}.panel-head h3{font:700 15px Manrope;margin:0;color:var(--navy)}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.search{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:11px;min-width:190px;outline:none}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;padding:12px 10px;color:var(--muted);font-size:10px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:13px 10px;border-bottom:1px solid #eff3f4;font-size:11px;vertical-align:middle}tr:last-child td{border-bottom:0}.badge{display:inline-block;border-radius:30px;padding:5px 8px;font-size:9px;font-weight:800;background:#edf1f2;color:#65767b}.badge.Pending{background:#fff4d9;color:#9c7117}.badge.Approved,.badge.Completed,.badge.Paid{background:#e2f5ec;color:#16865f}.badge.Cancelled,.badge.Rejected{background:#ffeded;color:#c64b52}.badge.Confirmed{background:#e7f2ff;color:#326bb2}.actions{display:flex;gap:5px;flex-wrap:wrap}.empty{text-align:center;padding:25px;color:var(--muted)}.admin-page{display:none}.admin-page.active{display:block}.todo-list{display:grid;gap:10px}.todo{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.todo strong{font-size:12px}.todo p{font-size:10px;color:var(--muted);margin:5px 0 0}.toggle{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700}.switch{width:44px;height:24px;background:#cbd7da;border-radius:30px;position:relative;cursor:pointer}.switch:after{content:"";height:18px;width:18px;position:absolute;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}.switch.on{background:#17a36f}.switch.on:after{left:23px}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#e7f5f3,#f6fafb)}.login-card{background:white;width:100%;max-width:390px;border-radius:17px;padding:30px;box-shadow:var(--shadow)}.login-card h1{font:800 23px Manrope;color:var(--navy)}.login-card p{font-size:12px;color:var(--muted);line-height:1.6}.modal-back{position:fixed;inset:0;background:#102d35a8;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}.modal-back.show{display:flex}.modal{background:white;border-radius:14px;padding:23px;width:100%;max-width:520px;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h3{font:700 17px Manrope;margin:0}.close{background:#eff4f4;border-radius:7px;padding:7px 10px}.notice{background:#eaf5f5;border-radius:9px;padding:12px;color:#26767c;font-size:11px;line-height:1.6;margin-bottom:15px}.chart{height:180px;display:flex;align-items:end;gap:12px;padding:15px 5px 0;border-bottom:1px solid var(--line)}.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px}.bar{width:min(35px,75%);background:linear-gradient(#21b7ae,#087f8c);border-radius:6px 6px 0 0;min-height:3px}.bar-col span{font-size:9px;color:var(--muted)}.bar-col small{font-size:9px;color:var(--ink)}.muted{color:var(--muted)}
+@media(max-width:900px){.hero-grid,.booking-grid,.about-grid{grid-template-columns:1fr}.hero-art{min-height:300px}.stats{grid-template-columns:repeat(2,1fr)}.features,.services{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.hamb{display:block}.admin-layout{grid-template-columns:1fr}.admin-side{display:flex;overflow-x:auto;padding:8px;gap:5px}.side-label{display:none}.side-btn{white-space:nowrap;width:auto;margin:0}.admin-main{padding:18px}}
+@media(max-width:600px){.wrap{padding:0 16px}.topline .wrap{font-size:10px}.nav{height:65px}.brand{font-size:18px}.navactions .btn.light{display:none}.hero{padding:48px 0}.hero h1{font-size:39px}.hero-art{min-height:250px}.doctor-emoji{font-size:110px}.floating{font-size:10px;padding:10px}.features,.services{grid-template-columns:1fr}.section-head h2{font-size:26px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.booking-form,.booking-info{padding:19px}.stats{gap:9px}.stat{padding:13px}.stat h2{font-size:20px}.admin-main{padding:13px}.admin-heading h1{font-size:20px}.panel{padding:14px}.admin-top{padding:12px}.admin-top .btn{padding:9px 11px}}
+@media print{body *{visibility:hidden}.print-area,.print-area *{visibility:visible}.print-area{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div id="publicApp">
+ <div class="topline"><div class="wrap"><span>📍 Your trusted neighbourhood healthcare clinic</span><span id="publicOpenText">● Clinic status: Checking...</span></div></div>
+ <header><div class="wrap nav">
+  <a class="brand" href="#"><span class="brandmark">✚</span> CarePoint<span style="color:var(--teal)">Clinic</span></a>
+  <nav class="navlinks"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#booking">Book Appointment</a></nav>
+  <div class="navactions"><button class="btn light" onclick="scrollBooking()">Book a Visit</button><button class="btn" onclick="showAdminLogin()">Admin Login</button><button class="hamb" onclick="document.querySelector('.navlinks').classList.toggle('show')">☰</button></div>
+ </div></header>
+ <main>
+  <section class="hero" id="home"><div class="wrap hero-grid">
+   <div><span class="eyebrow"><span class="dot"></span> CARING FOR YOUR HEALTH</span><h1>Better health starts with <span>better care.</span></h1><p>Compassionate care, trusted doctors and convenient appointments — all in one place. Book your clinic visit online in just a few steps.</p>
+    <div class="hero-buttons"><button class="btn" onclick="scrollBooking()">Book Appointment →</button><a class="btn outline" href="#services">Explore Services</a></div>
+    <div class="trust"><span>✓ Easy online booking</span><span>✓ Patient-first care</span><span>✓ Friendly support</span></div>
+   </div>
+   <div class="hero-art"><div class="floating f1"><strong>🩺 Expert care</strong><span class="muted">Your health matters</span></div><div class="doctor-emoji">👩‍⚕️</div><div class="floating f2"><strong>📅 Easy appointments</strong><span class="muted">Book at your convenience</span></div></div>
+  </div></section>
+  <section class="content" id="services"><div class="wrap"><div class="section-head"><span class="eyebrow">OUR SERVICES</span><h2>Care for every stage of life</h2><p>Personalised clinic services focused on your comfort, health and wellbeing.</p></div>
+   <div class="services"><div class="service"><div class="ico">🩺</div><h3>General Consultation</h3><p>Routine check-ups, common illnesses and general health guidance.</p></div><div class="service"><div class="ico">❤️</div><h3>Preventive Health</h3><p>Health assessments and practical advice to support a healthier life.</p></div><div class="service"><div class="ico">🧪</div><h3>Diagnostic Guidance</h3><p>Guidance on tests and follow-up care based on your consultation.</p></div></div>
+  </div></section>
+  <section class="content about" id="about"><div class="wrap about-grid"><div><span class="eyebrow">ABOUT OUR CLINIC</span><h2>Healthcare with a human touch.</h2><p>At CarePoint Clinic, we believe quality healthcare begins with listening. Our clinic aims to make every visit comfortable, clear and convenient — from booking your appointment to your follow-up.</p><p><strong>Note:</strong> Replace this sample clinic information, services, doctor details and contact information with your real clinic details before publishing.</p></div><div class="about-card"><h3 style="margin:0;color:var(--navy)">Clinic information</h3><ul><li>📍 Address: Add your clinic address</li><li>📞 Phone: Add clinic phone number</li><li>🕒 Hours: Configure in admin settings</li><li>📅 Online appointments: Available</li></ul><button class="btn" onclick="scrollBooking()">Schedule a visit</button></div></div></section>
+  <section class="content booking-area" id="booking"><div class="wrap"><div class="section-head"><span class="eyebrow">ONLINE APPOINTMENT</span><h2>Book your clinic visit</h2><p>Send an appointment request. The clinic will review it and update its status.</p></div>
+   <div class="booking-grid"><div class="booking-info"><h2>We're here to help.</h2><p>Fill in your details and preferred appointment time. Your request will be sent to the clinic's admin panel on this browser.</p><div class="info-row">📅 <span>Choose your preferred date and time</span></div><div class="info-row">🔔 <span>Wait for clinic approval</span></div><div class="info-row">💬 <span>Get updates through WhatsApp when the clinic responds</span></div></div>
+    <form class="booking-form" id="bookingForm"><div class="form-grid">
+     <div class="field"><label>Full name *</label><input name="name" required maxlength="70" placeholder="Your name"></div>
+     <div class="field"><label>Mobile number *</label><input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number"></div>
+     <div class="field"><label>Age</label><input name="age" type="number" min="0" max="120" placeholder="Your age"></div>
+     <div class="field"><label>Gender</label><select name="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></div>
+     <div class="field"><label>Preferred date *</label><input name="date" type="date" required></div>
+     <div class="field"><label>Preferred time *</label><select name="time" required><option value="">Select a time</option><option>09:00 AM</option><option>09:30 AM</option><option>10:00 AM</option><option>10:30 AM</option><option>11:00 AM</option><option>11:30 AM</option><option>12:00 PM</option><option>04:00 PM</option><option>04:30 PM</option><option>05:00 PM</option><option>05:30 PM</option><option>06:00 PM</option><option>06:30 PM</option></select></div>
+     <div class="field full"><label>Reason for visit (optional)</label><textarea name="reason" maxlength="500" placeholder="Briefly tell us how we can help"></textarea></div>
+     <div class="field full"><label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" required style="width:auto;margin-top:2px"> I agree that the clinic may contact me about this appointment.</label></div>
+    </div><button class="btn" style="width:100%" type="submit">Submit Appointment Request →</button><p class="hint">Submitting a request does not confirm an appointment. The clinic must approve it. Do not enter emergency or highly sensitive medical information in this demo form.</p><div class="status-box" id="bookingResult"></div></form>
+   </div>
+  </div></section>
+ </main>
+ <footer><div class="wrap footer-inner"><div><strong>CarePoint Clinic</strong><p>Care that puts people first.</p></div><div><strong>Contact</strong><p>Update with your clinic phone, address and email.</p></div><div>© <span id="year"></span> CarePoint Clinic. Demo website.</div></div></footer>
+</div>
+
+<div id="adminLogin" class="login-wrap hidden"><div class="login-card"><div class="brand"><span class="brandmark">✚</span> CarePoint Admin</div><h1>Welcome back</h1><p>Sign in to manage clinic appointments and reports.</p><form id="loginForm"><div class="field"><label>Admin email</label><input id="adminEmail" type="email" required autocomplete="username" placeholder="admin@carepoint.com"></div><div class="field"><label>Admin password</label><input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Enter your admin password"></div><button class="btn" style="width:100%">Login to dashboard</button></form><p class="hint">Use the admin email and password configured in your backend .env file.</p><button class="btn outline" style="width:100%" onclick="backToWebsite()">← Back to website</button><div id="loginError" style="color:var(--red);font-size:11px;margin-top:10px"></div></div></div>
+
+<div id="adminApp" class="admin-shell hidden">
+ <div class="admin-top"><div class="admin-brand">✚ CarePoint <span style="color:var(--teal)">Admin</span></div><div style="display:flex;gap:8px;align-items:center"><button class="btn light small" onclick="backToWebsite()">← Website</button><button class="btn outline small" onclick="logout()">Logout</button></div></div>
+ <div class="admin-layout">
+  <aside class="admin-side"><div class="side-label">WORKSPACE</div>
+   <button class="side-btn active" onclick="adminPage('overview',this)">📊 Overview</button><button class="side-btn" onclick="adminPage('requests',this)">📥 Appointment To-Do <span id="pendingCount"></span></button><button class="side-btn" onclick="adminPage('allAppointments',this)">📅 All Appointments</button><button class="side-btn" onclick="adminPage('patients',this)">👥 Patients</button><button class="side-btn" onclick="adminPage('finance',this)">💰 Revenue & Payments</button><button class="side-btn" onclick="adminPage('settings',this)">⚙️ Clinic Settings</button>
+  </aside>
+  <main class="admin-main">
+   <section class="admin-page active" id="admin-overview"><div class="admin-heading"><div><h1>Dashboard overview</h1><p id="adminDate"></p></div><button class="btn" onclick="adminPage('requests')">View pending requests →</button></div>
+    <div class="stats"><div class="stat"><span class="sicon">👀</span><h2 id="statVisitors">0</h2><p>Website visits this month*</p></div><div class="stat"><span class="sicon">📅</span><h2 id="statBookings">0</h2><p>Online bookings this month</p></div><div class="stat"><span class="sicon">💵</span><h2 id="statRevenue">₹0</h2><p>Paid online appointment revenue</p></div><div class="stat"><span class="sicon">⏳</span><h2 id="statPending">0</h2><p>Pending requests</p></div></div>
+    <div class="panel"><div class="panel-head"><h3>Appointment requests needing attention</h3><span class="badge Pending">To-Do</span></div><div id="todoList" class="todo-list"></div></div>
+    <div class="panel"><div class="panel-head"><h3>Monthly appointment activity</h3><span class="muted" style="font-size:10px" id="chartMonth"></span></div><div class="chart" id="monthChart"></div><p class="hint">*Visitor counts are browser-local page visits in this demo, not unique visitors across the internet.</p></div>
+   </section>
+   <section class="admin-page" id="admin-requests"><div class="admin-heading"><div><h1>Appointment To-Do</h1><p>Review new online appointment requests.</p></div></div><div class="panel"><div class="panel-head"><h3>Pending requests</h3><button class="btn light small" onclick="renderAdmin()">↻ Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Phone</th><th>Date / Time</th><th>Reason</th><th>Actions</th></tr></thead><tbody id="pendingTable"></tbody></table></div></div></section>
+   <section class="admin-page" id="admin-allAppointments"><div class="admin-heading"><div><h1>All appointments</h1><p>Manage status and payment records.</p></div><input class="search" id="appointmentSearch" placeholder="Search patient / phone" oninput="renderAdmin()"></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Phone</th><th>Date / Time</th><th>Status</th><th>Fee</th><th>Payment</th><th>Actions</th></tr></thead><tbody id="allAppointmentsTable"></tbody></table></div></div></section>
+   <section class="admin-page" id="admin-patients"><div class="admin-heading"><div><h1>Patient directory</h1><p>Patients who submitted an online booking.</p></div><button class="btn light" onclick="exportPatients()">↓ Export CSV</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Age</th><th>Gender</th><th>First request</th></tr></thead><tbody id="patientsTable"></tbody></table></div></div></section>
+   <section class="admin-page" id="admin-finance"><div class="admin-heading"><div><h1>Revenue & payments</h1><p>Track fees collected from online appointment requests.</p></div></div><div class="stats"><div class="stat"><span class="sicon">✓</span><h2 id="financePaid">₹0</h2><p>Paid amount</p></div><div class="stat"><span class="sicon">⌛</span><h2 id="financeUnpaid">₹0</h2><p>Unpaid approved fees</p></div><div class="stat"><span class="sicon">🧾</span><h2 id="financeCount">0</h2><p>Paid appointments</p></div><div class="stat"><span class="sicon">📈</span><h2 id="financeAverage">₹0</h2><p>Average paid booking</p></div></div><div class="panel"><div class="notice">Revenue is calculated only when the admin marks an approved appointment as Paid. This demo does not collect online payments or verify bank transactions.</div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Appointment</th><th>Fee</th><th>Payment status</th><th>Action</th></tr></thead><tbody id="financeTable"></tbody></table></div></div></section>
+   <section class="admin-page" id="admin-settings"><div class="admin-heading"><div><h1>Clinic settings</h1><p>Configure clinic availability and booking fee.</p></div></div><div class="panel"><div class="panel-head"><h3>Public clinic status</h3><label class="toggle"><span id="openLabel">Open</span><span id="openSwitch" class="switch on" onclick="toggleClinic()"></span></label></div><p class="hint">The status is displayed on the public website on this browser. When closed, visitors can still send appointment requests, but they see a closed notice.</p><div style="height:1px;background:var(--line);margin:20px 0"></div><form id="settingsForm"><div class="field"><label>Default consultation fee (₹)</label><input name="fee" type="number" min="0" required></div><div class="field"><label>Clinic phone number (10 digits)</label><input name="phone" inputmode="numeric" maxlength="10" pattern="[0-9]{10}"></div><div class="field"><label>Clinic address</label><input name="address" maxlength="180"></div><button class="btn">Save settings</button></form></div><div class="panel"><h3 style="margin-top:0">Data tools</h3><p class="hint">Export your local demo data or clear it. Clearing cannot be undone.</p><div class="toolbar"><button class="btn light" onclick="exportAll()">Export backup JSON</button><button class="btn red" onclick="resetData()">Reset demo data</button></div></div></section>
+  </main>
+ </div>
+</div>
+
+<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Details</h3><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const API_BASE = window.CAREPOINT_API_URL || 'http://localhost:5000';
+const $ = id => document.getElementById(id);
+const today = () => { const d=new Date(); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'); };
+const monthKey = d => (d||'').slice(0,7);
+const money = n => '₹'+Number(n||0).toLocaleString('en-IN');
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => d ? new Date(d+'T00:00:00').toLocaleDateString('en-IN') : '-';
+const idOf = a => String(a?._id || a?.id || '');
+let appointments = [], settings = {clinicOpen:true,fee:500,clinicPhone:'',clinicAddress:'Add your clinic address'};
+let adminToken = sessionStorage.getItem('carepoint_token') || '';
+let visitCount = 0;
+let currentPage = 'overview';
+let refreshTimer = null;
+
+async function api(path, options={}) {
+  const headers = {'Content-Type':'application/json', ...(options.headers||{})};
+  if (adminToken) headers.Authorization = 'Bearer '+adminToken;
+  const response = await fetch(API_BASE+path, {...options, headers});
+  let result = {};
+  try { result = await response.json(); } catch {}
+  if (response.status === 401 && adminToken) { logout(true); }
+  if (!response.ok) throw new Error(result.message || 'Request failed. Please try again.');
+  return result;
+}
+function scrollBooking(){ $('booking').scrollIntoView({behavior:'smooth'}); }
+function setBookingMessage(message, good=true){ const box=$('bookingResult'); box.style.display='block'; box.style.background=good?'#e8f7f0':'#fff0f0'; box.style.color=good?'#16865f':'#c64b52'; box.textContent=message; }
+function updatePublicStatus(){
+  const open=!!settings.clinicOpen;
+  $('publicOpenText').textContent=open?'● Clinic status: OPEN':'● Clinic status: CLOSED';
+  $('publicOpenText').style.color=open?'#b7f2d7':'#ffd0d0';
+  const address=document.querySelector('.about-card li');
+  if(address) address.textContent='📍 Address: '+(settings.clinicAddress||'Add your clinic address');
+  const phoneItem=document.querySelectorAll('.about-card li')[1];
+  if(phoneItem) phoneItem.textContent='📞 Phone: '+(settings.clinicPhone||'Add clinic phone number');
+}
+async function loadPublicSettings(){
+  try { const r=await api('/api/settings'); settings={...settings,...r.data}; updatePublicStatus(); }
+  catch(e){ $('publicOpenText').textContent='● Clinic status: Unable to connect'; console.error(e); }
+}
+$('year').textContent=new Date().getFullYear();
+$('adminDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+$('bookingForm').elements.date.min=today();
+loadPublicSettings();
+api('/api/visits',{method:'POST'}).catch(()=>{});
+
+$('bookingForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  if(!form.reportValidity()) return;
+  const v=Object.fromEntries(new FormData(form));
+  if(!/^\d{10}$/.test(String(v.phone||''))) return setBookingMessage('Please enter a valid 10 digit mobile number.',false);
+  if(!v.date || v.date<today()) return setBookingMessage('Please select today or a future date.',false);
+  try {
+    const r=await api('/api/appointments',{method:'POST',body:JSON.stringify(v)});
+    form.reset(); $('bookingForm').elements.date.min=today();
+    setBookingMessage('✓ Appointment request submitted successfully! Request ID: '+idOf(r.data)+'. Status: Pending. Your request is saved securely and the clinic can review it from any device. This is a request, not a confirmed appointment.');
+  } catch(err) { setBookingMessage(err.message,false); }
+});
+
+function showAdminLogin(){ $('publicApp').classList.add('hidden'); $('adminApp').classList.add('hidden'); $('adminLogin').classList.remove('hidden'); }
+function backToWebsite(){ $('adminLogin').classList.add('hidden'); $('adminApp').classList.add('hidden'); $('publicApp').classList.remove('hidden'); updatePublicStatus(); }
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault(); $('loginError').textContent='';
+  const email=$('adminEmail').value.trim(), password=$('adminPassword').value;
+  try {
+    const r=await api('/api/admin/login',{method:'POST',body:JSON.stringify({email,password})});
+    adminToken=r.token; sessionStorage.setItem('carepoint_token',adminToken);
+    $('adminLogin').classList.add('hidden'); $('adminApp').classList.remove('hidden');
+    $('adminPassword').value=''; await refreshAdmin();
+    if(refreshTimer) clearInterval(refreshTimer);
+    refreshTimer=setInterval(()=>{ if(adminToken && !$('adminApp').classList.contains('hidden')) refreshAdmin().catch(()=>{}); },15000);
+  } catch(err) { $('loginError').textContent=err.message; }
+});
+function logout(expired=false){
+  adminToken=''; sessionStorage.removeItem('carepoint_token');
+  if(refreshTimer) clearInterval(refreshTimer);
+  $('adminApp').classList.add('hidden'); $('adminLogin').classList.remove('hidden');
+  $('adminPassword').value=''; if(expired) $('loginError').textContent='Your session expired. Please login again.';
+}
+function adminPage(id,btn){
+  currentPage=id;
+  document.querySelectorAll('.admin-page').forEach(x=>x.classList.remove('active'));
+  $('admin-'+id).classList.add('active');
+  document.querySelectorAll('.side-btn').forEach(x=>x.classList.remove('active'));
+  if(btn) btn.classList.add('active'); else document.querySelectorAll('.side-btn').forEach(x=>{if(x.getAttribute('onclick')?.includes("'"+id+"'"))x.classList.add('active')});
+  renderAdmin().catch(e=>console.error(e));
+}
+function badge(s){ const label=s==='Confirmed'?'Confirmed':s; return `<span class="badge ${esc(label)}">${esc(label)}</span>`; }
+async function refreshAdmin(){
+  const [a,v,s]=await Promise.all([api('/api/appointments'),api('/api/admin/visits?month='+monthKey(today())),api('/api/settings')]);
+  appointments=a.data||[]; visitCount=v.count||0; settings={...settings,...s.data}; updatePublicStatus(); await renderAdmin();
+}
+async function renderAdmin(){
+  if(!adminToken) return;
+  if(!appointments.length || currentPage==='overview' || currentPage==='settings') {
+    try { const a=await api('/api/appointments'); appointments=a.data||[]; } catch(e){ throw e; }
+  }
+  const month=monthKey(today());
+  const monthly=appointments.filter(a=>monthKey(a.created?.slice(0,10))===month);
+  const pending=appointments.filter(a=>a.status==='Pending');
+  $('pendingCount').textContent=pending.length?'('+pending.length+')':'';
+  $('statVisitors').textContent=visitCount;
+  $('statBookings').textContent=monthly.length;
+  $('statRevenue').textContent=money(monthly.filter(a=>a.payment==='Paid').reduce((s,a)=>s+Number(a.fee||0),0));
+  $('statPending').textContent=pending.length;
+  $('todoList').innerHTML=pending.slice().sort((a,b)=>new Date(a.created)-new Date(b.created)).slice(0,6).map(a=>`<div class="todo"><div><strong>${esc(a.name)} · ${esc(a.phone)}</strong><p>${fmt(a.date)} at ${esc(a.time)} · ${esc(a.reason||'No reason given')}</p></div><div class="actions"><button class="btn green small" onclick="changeStatus('${idOf(a)}','Confirmed')">Approve</button><button class="btn red small" onclick="changeStatus('${idOf(a)}','Cancelled')">Reject</button></div></div>`).join('')||'<div class="empty">No pending requests. You are all caught up!</div>';
+  $('pendingTable').innerHTML=pending.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.phone)}</td><td>${fmt(a.date)}<br>${esc(a.time)}</td><td>${esc(a.reason||'-')}</td><td><div class="actions"><button class="btn green small" onclick="changeStatus('${idOf(a)}','Confirmed')">Approve</button><button class="btn red small" onclick="changeStatus('${idOf(a)}','Cancelled')">Reject</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No pending requests</td></tr>';
+  const q=($('appointmentSearch')?.value||'').toLowerCase();
+  const filtered=appointments.filter(a=>(a.name+' '+a.phone).toLowerCase().includes(q));
+  $('allAppointmentsTable').innerHTML=filtered.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.phone)}</td><td>${fmt(a.date)}<br>${esc(a.time)}</td><td>${badge(a.status)}</td><td>${money(a.fee)}</td><td>${badge(a.payment)}</td><td><div class="actions"><button class="btn light small" onclick="appointmentDetails('${idOf(a)}')">View</button><button class="btn outline small" onclick="changeStatus('${idOf(a)}','Cancelled')">Cancel</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No appointments found</td></tr>';
+  const people=[...new Map(appointments.map(a=>[a.phone,a])).values()];
+  $('patientsTable').innerHTML=people.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.phone)}</td><td>${esc(a.age??'-')}</td><td>${esc(a.gender||'-')}</td><td>${fmt(String(a.created||'').slice(0,10))}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No patient records yet</td></tr>';
+  const paid=appointments.filter(a=>a.payment==='Paid'), unpaid=appointments.filter(a=>a.status==='Confirmed'&&a.payment!=='Paid');
+  const sum=paid.reduce((s,a)=>s+Number(a.fee||0),0);
+  $('financePaid').textContent=money(sum); $('financeUnpaid').textContent=money(unpaid.reduce((s,a)=>s+Number(a.fee||0),0)); $('financeCount').textContent=paid.length; $('financeAverage').textContent=money(paid.length?sum/paid.length:0);
+  $('financeTable').innerHTML=appointments.map(a=>`<tr><td>${esc(a.name)}</td><td>${fmt(a.date)} ${esc(a.time)}</td><td>${money(a.fee)}</td><td>${badge(a.payment)}</td><td>${a.status==='Confirmed'?`<button class="btn ${a.payment==='Paid'?'red':'green'} small" onclick="togglePayment('${idOf(a)}')">${a.payment==='Paid'?'Mark unpaid':'Mark paid'}</button>`:'<span class="muted">Approve first</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No appointments yet</td></tr>';
+  $('openLabel').textContent=settings.clinicOpen?'Open':'Closed'; $('openSwitch').classList.toggle('on',!!settings.clinicOpen);
+  $('settingsForm').elements.fee.value=settings.fee; $('settingsForm').elements.phone.value=settings.clinicPhone||''; $('settingsForm').elements.address.value=settings.clinicAddress||'';
+  drawChart(month);
+}
+async function changeStatus(id,status){
+  const a=appointments.find(x=>idOf(x)===id); if(!a)return;
+  if(status==='Cancelled'&&!confirm('Reject/cancel this appointment?'))return;
+  try { const r=await api('/api/appointments/'+id,{method:'PATCH',body:JSON.stringify({status})});
+    const index=appointments.findIndex(x=>idOf(x)===id); if(index>=0)appointments[index]=r.data;
+    await renderAdmin(); if(status==='Confirmed'||status==='Cancelled')promptWhatsApp(r.data,status);
+  } catch(e){alert(e.message);}
+}
+function promptWhatsApp(a,status){
+  const text=status==='Confirmed'?`Hello ${a.name}, your appointment at CarePoint Clinic on ${fmt(a.date)} at ${a.time} has been APPROVED. Please arrive on time. For queries, contact the clinic.`:`Hello ${a.name}, your appointment request at CarePoint Clinic for ${fmt(a.date)} at ${a.time} has been ${status.toUpperCase()}. Please contact the clinic if you need assistance.`;
+  showModal('Send WhatsApp update',`<div class="notice">The status has been updated in MongoDB. WhatsApp will open with a prepared message. You must press Send in WhatsApp.</div><div class="field"><label>Message</label><textarea id="waText">${esc(text)}</textarea></div><div class="field"><label>Patient phone</label><input id="waPhone" value="${esc(a.phone)}" inputmode="numeric"></div><div class="actions"><button class="btn light" onclick="copyWa()">Copy message</button><button class="btn" onclick="openWa()">Open WhatsApp →</button></div>`);
+}
+function copyWa(){navigator.clipboard.writeText($('waText').value).then(()=>alert('Message copied')).catch(()=>alert('Clipboard unavailable; copy manually.'));}
+function openWa(){let phone=$('waPhone').value.replace(/\D/g,'');if(phone.length!==10){alert('Enter a valid 10 digit Indian mobile number');return;}window.open('https://wa.me/91'+phone+'?text='+encodeURIComponent($('waText').value),'_blank');}
+async function togglePayment(id){const a=appointments.find(x=>idOf(x)===id);if(!a)return;try{const r=await api('/api/appointments/'+id,{method:'PATCH',body:JSON.stringify({payment:a.payment==='Paid'?'Unpaid':'Paid'})});const i=appointments.findIndex(x=>idOf(x)===id);appointments[i]=r.data;await renderAdmin();}catch(e){alert(e.message);}}
+function appointmentDetails(id){const a=appointments.find(x=>idOf(x)===id);if(!a)return;showModal('Appointment details',`<p><b>${esc(a.name)}</b> · ${esc(a.phone)}</p><p>${fmt(a.date)} at ${esc(a.time)}</p><p>Age: ${esc(a.age??'-')} · Gender: ${esc(a.gender||'-')}</p><p>Reason: ${esc(a.reason||'Not provided')}</p><p>Status: ${badge(a.status)} &nbsp; Payment: ${badge(a.payment)}</p><p>Fee: ${money(a.fee)}</p><div class="actions"><button class="btn green" onclick="closeModal();changeStatus('${id}','Confirmed')">Approve</button><button class="btn red" onclick="closeModal();changeStatus('${id}','Cancelled')">Reject</button><button class="btn light" onclick="closeModal();promptWhatsApp(appointments.find(x=>String(x._id)==='${id}'),'Confirmed')">WhatsApp</button></div>`);}
+async function toggleClinic(){settings.clinicOpen=!settings.clinicOpen;try{const r=await api('/api/settings',{method:'PATCH',body:JSON.stringify({clinicOpen:settings.clinicOpen})});settings={...settings,...r.data};updatePublicStatus();await renderAdmin();}catch(e){settings.clinicOpen=!settings.clinicOpen;alert(e.message);}}
+$('settingsForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);try{const r=await api('/api/settings',{method:'PATCH',body:JSON.stringify({fee:Number(f.get('fee')),clinicPhone:f.get('phone'),clinicAddress:f.get('address')})});settings={...settings,...r.data};updatePublicStatus();await renderAdmin();alert('Clinic settings saved to MongoDB.');}catch(err){alert(err.message);}});
+function drawChart(month){const days=['W1','W2','W3','W4','W5'];const counts=days.map((_,i)=>appointments.filter(a=>monthKey(String(a.created||'').slice(0,10))===month&&Math.min(4,Math.floor((new Date(a.created).getDate()-1)/7))===i).length);const max=Math.max(1,...counts);$('chartMonth').textContent=new Date().toLocaleDateString('en-IN',{month:'long',year:'numeric'});$('monthChart').innerHTML=counts.map((n,i)=>`<div class="bar-col"><small>${n}</small><div class="bar" style="height:${Math.max(3,n/max*115)}px"></div><span>${days[i]}</span></div>`).join('');}
+function showModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalBack').classList.add('show');}
+function closeModal(){$('modalBack').classList.remove('show');}
+function download(name,content,type){const u=URL.createObjectURL(new Blob(['\ufeff'+content],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
+function exportPatients(){const rows=[['Name','Phone','Age','Gender','Date','Time','Status'],...appointments.map(a=>[a.name,a.phone,a.age,a.gender,a.date,a.time,a.status])];download('carepoint-patients.csv',rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');}
+function exportAll(){download('carepoint-backup.json',JSON.stringify({appointments,settings},null,2),'application/json');}
+async function resetData(){if(!confirm('Permanently delete ALL appointments and visit counts from MongoDB? This cannot be undone.'))return;try{await api('/api/admin/data',{method:'DELETE'});appointments=[];visitCount=0;await renderAdmin();alert('Database records cleared.');}catch(e){alert(e.message);}}
+async function adminPageOnLoad(){if(adminToken){try{$('publicApp').classList.add('hidden');$('adminLogin').classList.add('hidden');$('adminApp').classList.remove('hidden');await refreshAdmin();refreshTimer=setInterval(()=>{if(adminToken&&!$('adminApp').classList.contains('hidden'))refreshAdmin().catch(()=>{});},15000);}catch(e){logout(true);}}}
+$('appointmentSearch').addEventListener('input',()=>renderAdmin().catch(()=>{}));
+adminPageOnLoad();
+</script>
+</body>
+</html>
